@@ -17,6 +17,12 @@ public class UserController(UserService service) : ControllerBase
     [HttpGet("GetUserByParam")]
     public async Task<List<User>> GetUsers([FromQuery]int id)
     {
-        return await service.GetAllUsers();
+        return await service.GetUsersById(id);
+    }
+
+    [HttpPost]
+    public async Task PostUser(User user) 
+    {
+        await service.CreateUser(user);
     }
 }

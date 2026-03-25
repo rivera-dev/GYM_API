@@ -1,19 +1,22 @@
 ﻿using GYM_API.Model;
-using GYM_API.Repository;
 using GYM_API.Repository.User;
 
 namespace GYM_API.Services;
 
-public class UserService
+public class UserService(UserRepository repository)
 {
-    private UserRepository _userRepository;
-    public UserService(UserRepository repository) 
-    {
-        _userRepository = repository;
-    }
-
     public Task<List<User>> GetAllUsers() 
     {        
-       return _userRepository.GetAllUsers();
+       return repository.GetAllUsers();
+    }
+
+    public Task<List<User>> GetUsersById(int id)
+    {
+        return repository.GetUsersById(id);
+    }
+
+    public async Task CreateUser(User user)
+    {
+        await repository.CreateUser(user);
     }
 }
